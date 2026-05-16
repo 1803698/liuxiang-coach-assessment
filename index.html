@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>刘翔(子贡)全维能力画像与胜任力评估 | Coach Profiling</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans SC', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: { 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5' },
+                        cyber: { blue: '#00f0ff', purple: '#8a2be2', pink: '#ff003c', green: '#00ff66', gold: '#ffd700' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #050505; color: #e2e8f0; font-family: 'Inter', 'Noto Sans SC', sans-serif; -webkit-font-smoothing: antialiased; }
+        .glass-card { background: rgba(20, 20, 25, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); }
+        .text-gradient-cyber { background: linear-gradient(90deg, #ffd700, #ff8c00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+        .nav-item { transition: all 0.3s ease; border-left: 2px solid transparent; }
+        .nav-item.active { color: #ffd700; border-left: 2px solid #ffd700; background: linear-gradient(90deg, rgba(255,215,0,0.05) 0%, rgba(255,215,0,0) 100%); }
+        .score-bar { transition: width 1s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+
+<!-- 密码保护层 -->
+<div id="password-gate" style="position:fixed;inset:0;z-index:99999;background:#0f172a;display:flex;align-items:center;justify-content:center;font-family:'Inter','Noto Sans SC',system-ui,sans-serif;">
+  <div style="text-align:center;max-width:380px;padding:40px;">
+    <div style="width:56px;height:56px;margin:0 auto 24px;background:linear-gradient(135deg,#818cf8,#6366f1);border-radius:16px;display:flex;align-items:center;justify-content:center;">
+      <svg width="28" height="28" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+    </div>
+    <h2 style="color:#f1f5f9;font-size:22px;font-weight:600;margin:0 0 8px;letter-spacing:0.5px;">访问验证</h2>
+    <p style="color:#94a3b8;font-size:14px;margin:0 0 28px;line-height:1.6;">此内容需要密码才能查看</p>
+    <div style="position:relative;margin-bottom:16px;">
+      <input id="pwd-input" type="password" placeholder="请输入访问密码" autocomplete="off"
+        style="width:100%;padding:14px 18px;border:1px solid #334155;border-radius:12px;background:#1e293b;color:#f1f5f9;font-size:16px;outline:none;transition:border-color 0.2s;box-sizing:border-box;"
+        onfocus="this.style.borderColor='#6366f1'" onblur="this.style.borderColor='#334155'" />
+    </div>
+    <button id="pwd-btn" onclick="checkPassword()"
+      style="width:100%;padding:14px;background:linear-gradient(135deg,#818cf8,#6366f1);color:white;border:none;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;transition:transform 0.1s,opacity 0.2s;letter-spacing:1px;"
+      onmousedown="this.style.transform='scale(0.98)'" onmouseup="this.style.transform='scale(1)'">
+      确认访问
+    </button>
+    <p id="pwd-error" style="color:#f87171;font-size:13px;margin:12px 0 0;display:none;">密码错误，请重新输入</p>
+  </div>
+</div>
+<script>
+(function(){
+  if(sessionStorage.getItem('__pwd_ok__')==='1'){
+    document.getElementById('password-gate').style.display='none';
+    return;
+  }
+  document.getElementById('pwd-input').addEventListener('keydown',function(e){
+    if(e.key==='Enter') checkPassword();
+  });
+})();
+function checkPassword(){
+  var input=document.getElementById('pwd-input').value;
+  if(input==='liuxiang'){
+    sessionStorage.setItem('__pwd_ok__','1');
+    document.getElementById('password-gate').style.display='none';
+  } else {
+    document.getElementById('pwd-error').style.display='block';
+    document.getElementById('pwd-input').style.borderColor='#f87171';
+    document.getElementById('pwd-input').value='';
+    setTimeout(function(){document.getElementById('pwd-input').style.borderColor='#334155';},1500);
+  }
+}
+</script>
+<body class="flex min-h-screen selection:bg-brand-500 selection:text-white">
+
+    <!-- Mobile Header -->
+    <div class="lg:hidden fixed top-0 w-full h-16 glass-card z-50 flex items-center justify-between px-6 border-b border-white/10">
+        <div class="font-bold text-lg text-gradient-cyber tracking-widest">COACH PROFILING</div>
+        <button id="menu-toggle" class="text-slate-300 hover:text-white focus:outline-none">
+            <i data-lucide="menu"></i>
+        </button>
+    </div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 w-64 glass-card border-r border-white/10 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col pt-16 lg:pt-0">
+        <div class="p-8 hidden lg:block border-b border-white/5">
+            <h1 class="text-2xl font-bold text-gradient-cyber tracking-wider mb-1">COACH<br/>PROFILING</h1>
+            <p class="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">Zigong Assessment</p>
+        </div>
+        
+        <nav class="flex-1 py-6 flex flex-col gap-1 overflow-y-auto">
+            <a href="#summary" class="nav-item block px-8 py-3 text-sm font-medium text-slate-400 hover:text-slate-100">执行摘要与量化雷达</a>
+            <a href="#dim1" class="nav-item block px-8 py-3 text-sm font-medium text-slate-400 hover:text-slate-100">一. 认知维度与破局思维</a>
+            <a href="#dim2" class="nav-item block px-8 py-3 text-sm font-medium text-slate-400 hover:text-slate-100">二. 商业实战与落地底色</a>
+            <a href="#dim3" class="nav-item block px-8 py-3 text-sm font-medium text-slate-400 hover:text-slate-100">三. 陪跑方法论与引导技术</a>
+            <a href="#dim4" class="nav-item block px-8 py-3 text-sm font-medium text-slate-400 hover:text-slate-100">四. 价值观底座与人际边界</a>
+            <a href="#conclusion" class="nav-item block px-8 py-3 text-sm font-medium text-cyber-gold hover:text-white">顾问胜任力终局判词</a>
+        </nav>
+
+        <div class="p-6 border-t border-white/5">
+            <div class="text-[10px] text-slate-500 uppercase tracking-wider mb-2">Target Profile</div>
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded bg-slate-800 border border-cyber-gold/50 flex items-center justify-center text-cyber-gold font-bold text-xs shadow-[0_0_10px_rgba(255,215,0,0.2)]">LX</div>
+                <div class="text-sm font-medium text-slate-300">刘翔 (子贡)</div>
+            </div>
+            <div class="text-xs text-slate-600 mt-1">Strategic Coach & Super Node</div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 lg:ml-64 p-6 lg:p-12 xl:p-16 pt-24 lg:pt-16">
+        <div class="max-w-5xl mx-auto space-y-24">
+
+            <!-- Header -->
+            <header class="space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-yellow-900/20 border border-cyber-gold/30 text-xs font-semibold text-cyber-gold uppercase tracking-widest shadow-[0_0_15px_rgba(255,215,0,0.15)]">
+                    <span class="w-2 h-2 rounded-full bg-cyber-gold animate-pulse"></span>
+                    Strategic Coach Competency Model
+                </div>
+                <h1 class="text-4xl lg:text-5xl font-bold leading-tight tracking-tight">
+                    <span class="text-white">穿越周期的产业破局者：</span><br/>
+                    <span class="text-gradient-cyber">刘翔(子贡) 战略教练能力画像</span>
+                </h1>
+                <p class="text-slate-400 text-lg leading-relaxed max-w-2xl">
+                    基于20年实体商业血战履历（优客逸家、社治无忧）与近期同AI极客团队的高频思想博弈。解构一位从“重装统帅”向“AI时代超级赋能节点”转型的顶级商业教练的锋芒与底蕴。
+                </p>
+            </header>
+
+            <!-- Section Summary with Chart -->
+            <section id="summary" class="scroll-mt-16">
+                <div class="glass-card p-6 md:p-8 rounded-2xl border-l-4 border-l-cyber-gold relative overflow-hidden">
+                    <div class="absolute -right-20 -top-20 w-64 h-64 bg-cyber-gold/5 rounded-full blur-3xl"></div>
+                    <div class="relative z-10 flex flex-col md:flex-row gap-8 items-stretch">
+                        <div class="flex-1 space-y-4 flex flex-col justify-center">
+                            <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                                <i data-lucide="crosshair" class="w-6 h-6 text-cyber-gold"></i> 执行摘要
+                            </h2>
+                            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                                刘翔是一位极具反差张力的<strong class="text-white">“务实理想主义者”与“重度产业老炮”</strong>。他在传统商业中经历过去杠杆与跨周期的红海洗礼，深谙人性博弈与组织管理；同时，他保持着惊人的学习弹性，敏锐捕捉到了AI原生范式的演进。<br/><br/>
+                                他的长板极其突出：一眼看穿商业伪需求的“透视眼”、精准刺穿创始人盲点的“降维打击力”、以及收放自如的顶层沟通边界感。唯一的微小瑕疵在于：过往在“重运营体系”中积累的巨大成功（知识的诅咒），有时会让他本能地将重装大兵团作战的战术倾泻在AI时代的微型轻骑兵身上。综合来看，他是一位 <strong class="text-cyber-green">顶级的战略防守大师与产业破局教练</strong>。
+                            </p>
+                        </div>
+                        
+                        <!-- Radar / Bar Chart Area -->
+                        <div class="w-full md:w-80 bg-slate-900/80 border border-white/10 rounded-xl p-6 flex flex-col justify-center shadow-inner">
+                            <div class="text-xs text-slate-500 uppercase tracking-widest mb-1 font-semibold text-center">战略教练胜任力指数</div>
+                            <div class="text-5xl font-bold text-center text-cyber-gold mb-4">9.2<span class="text-2xl text-slate-500">/10</span></div>
+                            
+                            <!-- Dimension Bars -->
+                            <div class="space-y-3 mt-2">
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">认知维度与破局思维</span><span class="text-cyber-green font-bold">9.5</span></div>
+                                    <div class="w-full bg-slate-800 rounded-full h-1.5"><div class="bg-cyber-green h-1.5 rounded-full score-bar" style="width: 95%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">商业实战与操盘底色</span><span class="text-brand-400 font-bold">9.5</span></div>
+                                    <div class="w-full bg-slate-800 rounded-full h-1.5"><div class="bg-brand-400 h-1.5 rounded-full score-bar" style="width: 95%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">陪跑方法论与引导技术</span><span class="text-orange-400 font-bold">8.2</span></div>
+                                    <div class="w-full bg-slate-800 rounded-full h-1.5"><div class="bg-orange-400 h-1.5 rounded-full score-bar" style="width: 82%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-300">价值观底座与人际边界</span><span class="text-cyber-blue font-bold">9.8</span></div>
+                                    <div class="w-full bg-slate-800 rounded-full h-1.5"><div class="bg-cyber-blue h-1.5 rounded-full score-bar" style="width: 98%"></div></div>
+                                </div>
+                            </div>
+                            <div class="text-[10px] text-center text-slate-500 mt-5 uppercase tracking-wider">综合素质极高：兼具产业底盘与赋能边界</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dimension 1 -->
+            <section id="dim1" class="scroll-mt-16">
+                <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-3 border-b border-white/10 pb-4">
+                    <i data-lucide="brain-circuit" class="w-6 h-6 text-cyber-green"></i> 一. 认知维度与破局思维
+                </h2>
+                <div class="space-y-6">
+                    <div class="bg-slate-900/50 border border-white/5 rounded-xl p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-slate-200">1. 第一性原理的运用：穿透商业表象</h3>
+                            <span class="px-2 py-1 rounded bg-cyber-green/10 text-cyber-green text-xs font-bold border border-cyber-green/20">9.5 / 10</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-1.5 mb-4"><div class="bg-cyber-green h-1.5 rounded-full score-bar" style="width: 95%"></div></div>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-3"><strong>评估：</strong>顶级透视眼。能迅速剥离“AI端侧沟通Agent”的技术外衣，直击其在物业管理、重客单销售等场景中的底层价值——“情绪劳动的替代”与“影响力话术的自动化杠杆”。这种从技术表象直切业务本质的能力极强。</p>
+                    </div>
+
+                    <div class="bg-slate-900/50 border border-white/5 rounded-xl p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-slate-200">2. 跨界视野的降维打击：系统性战略推演</h3>
+                            <span class="px-2 py-1 rounded bg-cyber-green/10 text-cyber-green text-xs font-bold border border-cyber-green/20">9.5 / 10</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-1.5 mb-4"><div class="bg-cyber-green h-1.5 rounded-full score-bar" style="width: 95%"></div></div>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-3"><strong>评估：</strong>极强。将在线教培（红松 vs 兴趣岛）的投流与阿米巴组织演进规律，跨界推演到AI出海工具的增长沙盘上。不仅看产品，更看竞争生态中的卡位，迅速预判到通用工具必然遭遇的大厂生态封杀危机。</p>
+                    </div>
+
+                    <div class="bg-slate-900/50 border border-white/5 rounded-xl p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-slate-200">3. 盲点挑战机制：精准刺穿认知盲区</h3>
+                            <span class="px-2 py-1 rounded bg-cyber-green/10 text-cyber-green text-xs font-bold border border-cyber-green/20">9.5 / 10</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-1.5 mb-4"><div class="bg-cyber-green h-1.5 rounded-full score-bar" style="width: 95%"></div></div>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-3"><strong>评估：</strong>极度犀利。当余猛陷入“全球科技创新 vs 苦逼产业互联网”的思维定势时，你一针见血地指出其“二元对立”的盲点：做高价值场景提升用户体验，绝不等于回去干产业铺渠道。挑战极其精准，直击创始人防御机制的软肋。</p>
+                        <blockquote class="border-l-2 border-slate-600 pl-3 text-xs text-slate-500 italic">“你又回到二元对立了。做高价值场景体验提升，不是让你去做产业互联网。”</blockquote>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dimension 2 -->
+            <section id="dim2" class="scroll-mt-16">
+                <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-3 border-b border-white/10 pb-4">
+                    <i data-lucide="briefcase" class="w-6 h-6 text-brand-400"></i> 二. 商业实战与落地操盘底色
+                </h2>
+                <div class="space-y-6">
+                    <div class="bg-slate-900/50 border border-white/5 rounded-xl p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-slate-200">1. 极度务实：业务收敛与变现闭环意识</h3>
+                            <span class="px-2 py-1 rounded bg-cyber-green/10 text-cyber-green text-xs font-bold border border-cyber-green/20">9.5 / 10</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-1.5 mb-4"><div class="bg-cyber-green h-1.5 rounded-full score-bar" style="width: 95%"></div></div>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-3"><strong>评估：</strong>高效实干派。在极短时间内就在线下签下一家中型物业公司进行MVP“脱水测试”。不仅如此，对“熟人买单”保持高度警惕，要求剔除虚荣指标，只看活跃极值和真实的投诉下降率，变现与验证逻辑极其严密。</p>
+                    </div>
+                    
+                    <div class="bg-slate-900/50 border border-white/5 rounded-xl p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-slate-200">2. 生存法则洞察：理解小微组织的生存范式</h3>
+                            <span class="px-2 py-1 rounded bg-cyber-green/10 text-cyber-green text-xs font-bold border border-cyber-green/20">9.0 / 10</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-1.5 mb-4"><div class="bg-cyber-green h-1.5 rounded-full score-bar" style="width: 90%"></div></div>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-3"><strong>评估：</strong>极其通透。深刻理解初创极客团队对传统VC资本的排斥和对控制权的敏感。在设计入场机制时，完全抛弃了传统的溢价融资逻辑，而是巧妙提出不抽走现金流的“或有顾问条款”与“FA费用债转股”，是对微型组织生存底线的极限保护。</p>
+                    </div>
+
+                    <div class="bg-slate-900/50 border border-white/5 rounded-xl p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-slate-200">3. 穿越周期的风控：警惕盲目杠杆与稳健底线</h3>
+                            <span class="px-2 py-1 rounded bg-cyber-green/10 text-cyber-green text-xs font-bold border border-cyber-green/20">10 / 10</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-1.5 mb-4"><div class="bg-cyber-green h-1.5 rounded-full score-bar" style="width: 100%"></div></div>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-3"><strong>评估：</strong>满分。作为曾在长租公寓（优客逸家）狂热期主动去杠杆的操盘手，对“资本泡沫”和“被估值裹挟”有着血淋淋的敬畏。反复规劝团队不要盲目追求高估值的虚无，守住真实利润的防线。这是一家企业穿越死亡周期的终极压舱石。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dimension 3 -->
+            <section id="dim3" class="scroll-mt-16">
+                <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-3 border-b border-white/10 pb-4">
+                    <i data-lucide="compass" class="w-6 h-6 text-orange-400"></i> 三. 陪跑方法论与引导技术
+                </h2>
+                <div class="space-y-6">
+                    <div class="bg-slate-900/50 border border-white/5 rounded-xl p-6 border-l-2 border-orange-500">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-slate-200">1. 催生内生智慧：苏格拉底式提问引导</h3>
+                            <span class="px-2 py-1 rounded bg-orange-500/10 text-orange-400 text-xs font-bold border border-orange-500/20">7.5 / 10</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-1.5 mb-4"><div class="bg-orange-500 h-1.5 rounded-full score-bar" style="width: 75%"></div></div>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-3"><strong>评估：</strong>存在轻微的“老将惯性”。在测试余猛和龚震的野心时，巧妙使用了绝佳的对比逼问（“谁对做大更渴望？”）。但当面对团队抗拒“扩充组织”时，偶尔会因为过往管理势能过大，出现“强行打断”（“我必须把你喊停”）和“说教式灌输”的现象，略微压缩了创始人的自我推演空间。</p>
+                    </div>
+                    
+                    <div class="bg-slate-900/50 border border-white/5 rounded-xl p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-slate-200">2. 复杂逻辑降维：费曼技巧与类比转译</h3>
+                            <span class="px-2 py-1 rounded bg-cyber-green/10 text-cyber-green text-xs font-bold border border-cyber-green/20">8.5 / 10</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-1.5 mb-4"><div class="bg-cyber-green h-1.5 rounded-full score-bar" style="width: 85%"></div></div>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-3"><strong>评估：</strong>优良。善于调用具体的商业史案例（千聊、兴趣岛等）来阐述组织演进（阿米巴）的必要性。虽在AI原生的极客耳中显得有些“沉重”，但降维解释业务逻辑的功底深厚。</p>
+                    </div>
+
+                    <div class="bg-slate-900/50 border border-white/5 rounded-xl p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-slate-200">3. 知识结构化赋能：提炼复盘模板与SOP</h3>
+                            <span class="px-2 py-1 rounded bg-brand-500/10 text-brand-400 text-xs font-bold border border-brand-500/20">8.5 / 10</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-1.5 mb-4"><div class="bg-brand-400 h-1.5 rounded-full score-bar" style="width: 85%"></div></div>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-3"><strong>评估：</strong>极佳的结构化习惯。擅长利用外部AI教练梳理出详尽的“决策备忘录 (IC Memo)”和具体的“30天脱水测试SOP”。这种将混沌的散点交流转化为明确行动纲领的能力，是专业教练的核心壁垒。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dimension 4 -->
+            <section id="dim4" class="scroll-mt-16">
+                <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-3 border-b border-white/10 pb-4">
+                    <i data-lucide="shield-check" class="w-6 h-6 text-cyber-blue"></i> 四. 价值观底座与人际边界
+                </h2>
+                <div class="space-y-6">
+                    <div class="bg-slate-900/50 border border-white/5 rounded-xl p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-slate-200">1. 产品精神共鸣：对“长期主义”的真实践行</h3>
+                            <span class="px-2 py-1 rounded bg-cyber-green/10 text-cyber-green text-xs font-bold border border-cyber-green/20">9.5 / 10</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-1.5 mb-4"><div class="bg-cyber-green h-1.5 rounded-full score-bar" style="width: 95%"></div></div>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-3"><strong>评估：</strong>极度契合。坚信“用SB心态，做NB房子”的产品精神。在与余猛深度交流时，你用自己十年前“战略也是长出来的”亲身经历，去共情并包容了创始人的固执。不追求快速收割，允许让子弹飞一会儿。</p>
+                    </div>
+                    
+                    <div class="bg-slate-900/50 border border-white/5 rounded-xl p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-slate-200">2. 商业与人文的平衡：“技术是手段，人心是目的”</h3>
+                            <span class="px-2 py-1 rounded bg-cyber-green/10 text-cyber-green text-xs font-bold border border-cyber-green/20">10 / 10</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-1.5 mb-4"><div class="bg-cyber-green h-1.5 rounded-full score-bar" style="width: 100%"></div></div>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-3"><strong>评估：</strong>满分满极。作为政协委员和“社治无忧”的掌舵者，你的商业推演始终围绕着“解决真实的社会摩擦（如社区矛盾、信任成本）”。你反复提醒团队，底层逻辑不是冰冷的代码，而是要处理那些消耗人心力的“情绪劳动”。</p>
+                    </div>
+
+                    <div class="bg-slate-900/50 border border-white/5 rounded-xl p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-slate-200">3. 沟通效率：绝对坦诚与清晰的职业边界感</h3>
+                            <span class="px-2 py-1 rounded bg-cyber-green/10 text-cyber-green text-xs font-bold border border-cyber-green/20">10 / 10</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-1.5 mb-4"><div class="bg-cyber-green h-1.5 rounded-full score-bar" style="width: 100%"></div></div>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-3"><strong>评估：</strong>顶级教科书般的进退有度。在抛出复杂的利益分配机制时，毫无掩饰、“先小人后君子”。更罕见的是，在余猛明确表示“现阶段没有想好为什么要引入顾问”时，你瞬间展示了极度成熟的边界感：优雅退让，不带情绪，明确“或有条款”的性质，没有因被拒绝而产生任何Ego反弹。这是大师级的从容。</p>
+                        <blockquote class="border-l-2 border-slate-600 pl-3 text-xs text-slate-500 italic">“这个叫或有条款...你现在没有想好，非常正常，我尊重你的判断。”</blockquote>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Conclusion -->
+            <section id="conclusion" class="scroll-mt-16">
+                <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-3 border-b border-cyber-gold/50 pb-4">
+                    <i data-lucide="scale" class="w-6 h-6 text-cyber-gold"></i> 顾问胜任力终局判词 (Verdict)
+                </h2>
+
+                <div class="glass-card p-6 md:p-8 rounded-2xl border-2 border-cyber-gold/30 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-b from-cyber-gold/10 to-transparent"></div>
+                    
+                    <div class="relative z-10 space-y-6">
+                        <h3 class="text-xl font-bold text-white mb-2">
+                            定位：<span class="text-cyber-green">产业深水区的“超级节点”</span>，<span class="text-brand-400">AI极客的“降维防守教练”</span>
+                        </h3>
+                        
+                        <div class="space-y-4 text-slate-300 text-sm md:text-base leading-relaxed">
+                            <p>
+                                <strong>核心势能：</strong>您是那种在泥泞的血战与残酷的周期中爬出来的重装统帅。作为战略顾问，您的核心不可替代性并不在于追踪最新的大模型技术参数，而在于您脑海中那张庞大、精密且极具现实引力的“商业世界真理地图”。
+                            </p>
+                            <p>
+                                当一群天赋异禀、渴望用代码重塑世界的 AI 极客（如余猛团队）在平原上蒙眼狂奔时，您就是那个能告诉他们悬崖在哪、敌方大厂的绞肉机在哪、以及该用何种姿态穿越资本泡沫的超级瞭望塔。
+                            </p>
+                            <p>
+                                <strong>高潜突破口与微调建议：</strong>
+                            </p>
+                            <ul class="space-y-3 text-sm text-slate-400 mt-2">
+                                <li class="flex gap-2 items-start"><i data-lucide="shield-check" class="w-4 h-4 text-cyber-gold mt-1 shrink-0"></i> <span><strong>克制“知识的诅咒”：</strong> 收起您在千人组织中惯用的重火力指挥战术。在辅导这种 AI-Native 极微型组织时，允许极客在微操上“野蛮生长”，最高级的辅导是仅在“生死底线”和“行业壁垒”上发力。尽量多用苏格拉底的反问，少用强制打断。</span></li>
+                                <li class="flex gap-2 items-start"><i data-lucide="network" class="w-4 h-4 text-cyber-gold mt-1 shrink-0"></i> <span><strong>隐形布局，暗度陈仓：</strong> 既然创始人尚在排斥外界干预的“极客自恋期”，与其强推名义上的“顾问协议”，不如利用手头的产业场景直接下场跑通“垂直解决方案”的数据闭环。当极客们遭遇大厂封杀或自然增长瓶颈时，您手里的数据与资本就是一剑封喉的最强筹码。</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        const btn = document.getElementById('menu-toggle');
+        const sidebar = document.getElementById('sidebar');
+        let isOpen = false;
+
+        btn.addEventListener('click', () => {
+            isOpen = !isOpen;
+            if(isOpen) {
+                sidebar.classList.remove('-translate-x-full');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+            }
+        });
+
+        // Intersection Observer for scroll spy
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-item');
+
+        const observerOptions = {
+            rootMargin: '-20% 0px -70% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+
+        // Animation for score bars on load
+        window.addEventListener('load', () => {
+            const bars = document.querySelectorAll('.score-bar');
+            bars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
